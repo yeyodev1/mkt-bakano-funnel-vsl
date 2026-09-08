@@ -159,8 +159,8 @@ onUnmounted(() => {
           <span class="vv-accent">transformar tu negocio</span>
         </h1>
         <p class="vv-subtitle">
-          Este diagnóstico está diseñado para dueños y socios de negocios que facturan más de
-          $20,000 al mes.
+          Este diagnóstico está diseñado para dueños y socios de negocios de servicios que
+          facturan más de $8,000 al mes.
         </p>
       </section>
 

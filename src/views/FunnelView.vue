@@ -148,7 +148,7 @@ onBeforeUnmount(() => {
 
         <!-- Headline -->
         <h1 id="funnel-headline" class="funnel__headline">
-          Ayudamos a dueños y socios de negocios que facturan más de $20,000 al mes a
+          Ayudamos a dueños y socios de negocios de servicios que facturan más de $8,000 al mes a
           <span class="funnel__headline-accent"
             >abrir su mercado y aumentar su facturación entre un 10% y 20%</span
           >
@@ -399,7 +399,7 @@ onBeforeUnmount(() => {
         />
 
         <h2 class="funnel__second-cta-title">
-          ¿Tu negocio ya supera los $20,000 al mes y quieres profesionalizar<br />
+          ¿Tu negocio de servicios ya supera los $8,000 al mes y quieres profesionalizar<br />
           <span class="funnel__headline-accent">tu marketing y ventas?</span>
         </h2>
         <p class="funnel__second-cta-sub">

@@ -33,13 +33,13 @@ const router = createRouter({
       name: 'funnel',
       component: FunnelView,
       meta: {
-        title: 'Bakano | Crecimiento para negocios que facturan más de $20k',
+        title: 'Bakano | Crecimiento para negocios de servicios que facturan más de $8k',
         description:
-          'Ayudamos a dueños y socios de negocios que facturan más de $20,000 al mes a crecer entre un 10% y 20% con la metodología Data Growth Business.',
+          'Ayudamos a dueños y socios de negocios de servicios que facturan más de $8,000 al mes a crecer entre un 10% y 20% con la metodología Data Growth Business.',
         canonical: 'https://mkt.bakano.ec/registro-vsl-tr',
         ogTitle: 'Bakano | Aumenta tu facturación entre 10% y 20%',
         ogDescription:
-          'Metodología Data Growth Business para dueños y socios de negocios que facturan más de $20,000 al mes.',
+          'Metodología Data Growth Business para dueños y socios de negocios de servicios que facturan más de $8,000 al mes.',
         ogUrl: 'https://mkt.bakano.ec/registro-vsl-tr',
       } satisfies RouteMeta,
     },

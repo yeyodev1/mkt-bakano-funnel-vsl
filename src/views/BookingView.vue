@@ -66,7 +66,7 @@ function onMessage(event: MessageEvent) {
       ...contact,
       event_id: scheduleEventId,
       event_name: 'Schedule',
-      qualification_status: 'qualified_20k_owner',
+      qualification_status: 'qualified_8k_servicios_owner',
       ...getStoredFbParams(),
     })
     ;(window as any).fbq?.(

@@ -5,10 +5,15 @@ import { parsePhoneNumberFromString, type CountryCode } from 'libphonenumber-js'
 import { useContactStore } from '@/stores/contact'
 import { captureFbParams, getStoredFbParams } from '@/utils/fbclid'
 import {
+  NURTURE_TAG,
+  QUALIFIED_STATUS,
+  QUALIFIED_TAG,
   REVENUE_LABELS,
   REVENUE_OPTIONS,
   ROLE_LABELS,
   ROLE_OPTIONS,
+  VERTICAL_LABELS,
+  VERTICAL_OPTIONS,
   qualifiesAsHighValueLead,
 } from '@/utils/qualification'
 
@@ -58,12 +63,6 @@ const form = ref({
 })
 
 const wordCount = (text: string) => text.trim().split(/\s+/).filter(Boolean).length
-
-const verticalLabel: Record<string, string> = {
-  producto: 'Producto',
-  gastronomia: 'Gastronomía',
-  servicio: 'Servicio',
-}
 
 const normalizedPhone = computed(() => {
   const country = COUNTRIES.find((item) => item.dial === contact.value.dial)?.code as
@@ -115,6 +114,7 @@ const handleSubmit = async () => {
   submitting.value = true
 
   const califica = qualifiesAsHighValueLead(
+    form.value.vertical,
     form.value.rol,
     form.value.facturacion,
     form.value.objetivo,
@@ -177,7 +177,7 @@ const handleSubmit = async () => {
     'funnel-bakano',
     'calificar-directo',
     califica ? 'califica' : 'no-califica',
-    califica ? 'lead-calificado-20k' : 'nutricion-sub-20k',
+    califica ? QUALIFIED_TAG : NURTURE_TAG,
     `vertical-${form.value.vertical}`,
     `rol-${form.value.rol}`,
     `facturacion-${form.value.facturacion.replace(/[<>]/g, '')}`,
@@ -189,7 +189,7 @@ const handleSubmit = async () => {
 ━━━━━━━━━━━━━━━━━━━━━━━━
 👤 ${contact.value.nombre} ${contact.value.apellido}
 🏢 Negocio: ${contact.value.negocio}
-🏷️ Vertical: ${verticalLabel[form.value.vertical] ?? form.value.vertical}
+🏷️ Vertical: ${VERTICAL_LABELS[form.value.vertical] ?? form.value.vertical}
 Rol: ${ROLE_LABELS[form.value.rol] ?? form.value.rol}
 📧 ${contact.value.email}
 📱 ${normalizedPhone.value}
@@ -216,7 +216,7 @@ Rol: ${ROLE_LABELS[form.value.rol] ?? form.value.rol}
     objetivo: form.value.objetivo,
     mejora: form.value.mejora,
     califica,
-    qualification_status: califica ? 'qualified_20k_owner' : 'nurture',
+    qualification_status: califica ? QUALIFIED_STATUS : 'nurture',
     event_name: califica ? 'Lead' : 'QualificationCompleted',
     resultado: califica ? 'AGENDA' : 'RECHAZADO',
     etiquetas,
@@ -241,7 +241,7 @@ Rol: ${ROLE_LABELS[form.value.rol] ?? form.value.rol}
       'track',
       'Lead',
       {
-        content_name: 'lead-calificado-20k',
+        content_name: QUALIFIED_TAG,
         role: form.value.rol,
         revenue_range: form.value.facturacion,
       },
@@ -252,6 +252,7 @@ Rol: ${ROLE_LABELS[form.value.rol] ?? form.value.rol}
   localStorage.setItem(
     'bk_qualification',
     JSON.stringify({
+      vertical: form.value.vertical,
       rol: form.value.rol,
       facturacion: form.value.facturacion,
       califica,
@@ -398,11 +399,7 @@ onMounted(captureFbParams)
           </legend>
           <div class="calificar-options">
             <label
-              v-for="opt in [
-                { value: 'producto', label: 'Producto' },
-                { value: 'gastronomia', label: 'Gastronomía' },
-                { value: 'servicio', label: 'Servicio' },
-              ]"
+              v-for="opt in VERTICAL_OPTIONS"
               :key="opt.value"
               class="calificar-option"
               :class="{ selected: form.vertical === opt.value }"

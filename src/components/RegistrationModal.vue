@@ -316,7 +316,7 @@ watch(dropdownOpen, (open) => {
             Solicita tu evaluación<br /><span class="rmodal__title-accent">sin costo</span>
           </h2>
           <p class="rmodal__subtitle">
-            Para dueños y socios de negocios que facturan más de $20,000 al mes.
+            Para dueños y socios de negocios de servicios que facturan más de $8,000 al mes.
           </p>
 
           <form class="rmodal__form" @submit.prevent="handleSubmit" novalidate>

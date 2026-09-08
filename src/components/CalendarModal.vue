@@ -4,10 +4,15 @@ import { useRouter } from 'vue-router'
 import { useContactStore } from '@/stores/contact'
 import { getStoredFbParams } from '@/utils/fbclid'
 import {
+  NURTURE_TAG,
+  QUALIFIED_STATUS,
+  QUALIFIED_TAG,
   REVENUE_LABELS,
   REVENUE_OPTIONS,
   ROLE_LABELS,
   ROLE_OPTIONS,
+  VERTICAL_LABELS,
+  VERTICAL_OPTIONS,
   qualifiesAsHighValueLead,
 } from '@/utils/qualification'
 
@@ -74,12 +79,6 @@ const nextStep = () => {
   scrollModalTop()
 }
 
-const verticalLabel: Record<string, string> = {
-  producto: 'Producto',
-  gastronomia: 'Gastronomía',
-  servicio: 'Servicio',
-}
-
 const isValid = () =>
   !!form.value.vertical &&
   !!form.value.rol &&
@@ -98,6 +97,7 @@ const handleSubmit = async () => {
 
   const contact = contactStore.get()
   const califica = qualifiesAsHighValueLead(
+    form.value.vertical,
     form.value.rol,
     form.value.facturacion,
     form.value.objetivo,
@@ -107,7 +107,7 @@ const handleSubmit = async () => {
     'funnel-bakano',
     'step-2-cualificacion',
     califica ? 'califica' : 'no-califica',
-    califica ? 'lead-calificado-20k' : 'nutricion-sub-20k',
+    califica ? QUALIFIED_TAG : NURTURE_TAG,
     `vertical-${form.value.vertical}`,
     `rol-${form.value.rol}`,
     `facturacion-${form.value.facturacion.replace(/[<>]/g, '')}`,
@@ -129,7 +129,7 @@ const handleSubmit = async () => {
 ━━━━━━━━━━━━━━━━━━━━━━━━
 👤 ${contact.nombre} ${contact.apellido}
 🏢 Negocio: ${contact.negocio}
-🏷️ Vertical: ${verticalLabel[form.value.vertical] ?? form.value.vertical}
+🏷️ Vertical: ${VERTICAL_LABELS[form.value.vertical] ?? form.value.vertical}
 Rol: ${ROLE_LABELS[form.value.rol] ?? form.value.rol}
 📧 ${contact.email}
 📱 ${contact.telefono}
@@ -156,7 +156,7 @@ Rol: ${ROLE_LABELS[form.value.rol] ?? form.value.rol}
     objetivo: form.value.objetivo,
     mejora: form.value.mejora,
     califica,
-    qualification_status: califica ? 'qualified_20k_owner' : 'nurture',
+    qualification_status: califica ? QUALIFIED_STATUS : 'nurture',
     event_name: califica ? 'Lead' : 'QualificationCompleted',
     resultado: califica ? 'AGENDA' : 'RECHAZADO',
     etiquetas,
@@ -185,12 +185,12 @@ Rol: ${ROLE_LABELS[form.value.rol] ?? form.value.rol}
   ).catch(() => {})
 
   if (califica) {
-    // Solo los decisores que superan $20k entrenan la optimización de leads.
+    // Solo decisores de negocios de servicios con facturación ≥ $8k entrenan la optimización de leads.
     ;(window as any).fbq?.(
       'track',
       'Lead',
       {
-        content_name: 'lead-calificado-20k',
+        content_name: QUALIFIED_TAG,
         role: form.value.rol,
         revenue_range: form.value.facturacion,
       },
@@ -201,6 +201,7 @@ Rol: ${ROLE_LABELS[form.value.rol] ?? form.value.rol}
   localStorage.setItem(
     'bk_qualification',
     JSON.stringify({
+      vertical: form.value.vertical,
       rol: form.value.rol,
       facturacion: form.value.facturacion,
       califica,
@@ -316,11 +317,7 @@ watch(
                 </legend>
                 <div class="cal-options">
                   <label
-                    v-for="opt in [
-                      { value: 'producto', label: 'Producto' },
-                      { value: 'gastronomia', label: 'Gastronomía' },
-                      { value: 'servicio', label: 'Servicio' },
-                    ]"
+                    v-for="opt in VERTICAL_OPTIONS"
                     :key="opt.value"
                     class="cal-option"
                     :class="{ selected: form.vertical === opt.value }"
